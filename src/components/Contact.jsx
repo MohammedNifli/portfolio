@@ -2,9 +2,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import {
-  Mail,
-  Phone,
-  MapPin,
   Linkedin,
   Github,
   Twitter,
@@ -80,27 +77,6 @@ const Contact = () => {
   };
 
 
-  const contactInfo = [
-    {
-      icon: <Mail size={24} />,
-      title: "Email",
-      value: "mohammednifliap@gmail.com",
-      link: "#",
-    },
-    {
-      icon: <Phone size={24} />,
-      title: "Phone",
-      value: "+91 8943737227",
-      link: "#",
-    },
-    {
-      icon: <MapPin size={24} />,
-      title: "Location",
-      value: "Malappuram ,Kerala,India",
-      link: null,
-    },
-  ];
-
   const socialLinks = [
     {
       icon: <Linkedin size={20} />,
@@ -169,7 +145,7 @@ const Contact = () => {
         </motion.div>
 
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Contact Info Column */}
+          {/* Connect Links Column */}
           <motion.div
             className="w-full lg:w-1/3"
             variants={containerVariants}
@@ -177,44 +153,6 @@ const Contact = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
           >
-            <motion.div
-              className="bg-gray-800/70 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 shadow-lg mb-6"
-              variants={itemVariants}
-            >
-              <h3 className="text-xl font-bold text-white mb-4">
-                Contact Information
-              </h3>
-
-              <div className="space-y-4">
-                {contactInfo.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    className="flex items-start"
-                    variants={itemVariants}
-                  >
-                    <div className="w-8 h-8 rounded-full bg-purple-600/20 flex items-center justify-center mr-3 text-purple-400">
-                      {item.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-medium text-white">
-                        {item.title}
-                      </h4>
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          className="text-sm text-stone-300 hover:text-purple-400 transition-colors"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-sm text-stone-300">{item.value}</p>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
             <motion.div
               className="bg-gray-800/70 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 shadow-lg"
               variants={itemVariants}
